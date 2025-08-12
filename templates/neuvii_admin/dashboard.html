@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neuvii Admin Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .action-btn {
+            background: #007bff;
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+        .action-btn:hover {
+            background: #0056b3;
+        }
+        .role-badge {
+            background: #28a745;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.875rem;
+        }
+        .logout-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h1>Neuvii Admin Dashboard</h1>
+        <div class="user-info">
+            <span>Welcome, {{ user.full_name }}</span>
+            <span class="role-badge">{{ user.role.name }}</span>
+            <a href="{% url 'logout' %}" class="logout-btn">Logout</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Statistics -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Total Clinics</h3>
+                <div class="stat-number">{{ total_clinics }}</div>
+            </div>
+            <div class="stat-card">
+                <h3>Total Users</h3>
+                <div class="stat-number">{{ total_users }}</div>
+            </div>
+            <div class="stat-card">
+                <h3>Active Clinics</h3>
+                <div class="stat-number">{{ active_clinics }}</div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <h2>Management Actions</h2>
+        <div class="actions-grid">
+            <a href="{% url 'create_clinic' %}" class="action-btn">
+                Create New Clinic
+            </a>
+            <a href="{% url 'create_clinic_admin' %}" class="action-btn">
+                Create Clinic Admin
+            </a>
+            <a href="{% url 'manage_users' %}" class="action-btn">
+                Manage Users
+            </a>
+            <a href="{% url 'clinic_assignments' %}" class="action-btn">
+                Manage Clinic Assignments
+            </a>
+        </div>
+
+        <!-- Recent Activity -->
+        <h2>Recent Activity</h2>
+        <div class="recent-activity">
+            {% for activity in recent_activities %}
+            <div class="activity-item">
+                <span class="activity-time">{{ activity.timestamp }}</span>
+                <span class="activity-description">{{ activity.description }}</span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

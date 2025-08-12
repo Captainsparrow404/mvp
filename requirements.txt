@@ -1,0 +1,35 @@
+# Django Framework
+Django==4.2.7
+
+# Database (SQLite is included with Django, but adding PostgreSQL adapter for production)
+psycopg2-binary
+
+# Security & Authentication
+django-cors-headers==4.3.1
+
+# Development & Debugging
+django-debug-toolbar==4.2.0
+
+# Environment Management
+python-decouple==3.8
+
+# Static Files & Media Handling
+whitenoise==6.6.0
+
+# Testing
+pytest==7.4.3
+pytest-django==4.7.0
+factory-boy==3.3.0
+
+# Code Quality
+flake8==6.1.0
+black==23.11.0
+
+# Production Server (for deployment)
+gunicorn==21.2.0
+
+mysqlclient
+
+python-decouple
+
+Pillow
